@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PDF Forge</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to converter</a>
+    <header class="app-header" aria-label="Application header">
+      <div>
+        <p class="eyebrow">Local file converter</p>
+        <h1>PDF Forge</h1>
+      </div>
+      <div class="header-actions" aria-label="Conversion options">
+        <label class="toggle">
+          <input id="combineToggle" type="checkbox" checked />
+          <span>Merge batch</span>
+        </label>
+        <button id="clearBtn" class="ghost-button" type="button" disabled>Clear</button>
+      </div>
+    </header>
+
+    <main id="main" class="app-shell">
+      <section class="drop-panel" aria-labelledby="uploadTitle">
+        <div
+          id="dropZone"
+          class="drop-zone"
+          tabindex="0"
+          role="button"
+          aria-describedby="uploadHelp"
+          aria-label="Choose files or drag files here"
+        >
+          <input id="fileInput" type="file" multiple hidden />
+          <div class="upload-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="img">
+              <path d="M12 3v12m0-12 4.5 4.5M12 3 7.5 7.5M5 15v3a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-3" />
+            </svg>
+          </div>
+          <div>
+            <h2 id="uploadTitle">Drop files here</h2>
+            <p id="uploadHelp">Images and text are rendered into PDF pages. Other formats become clean archive PDFs with file details.</p>
+          </div>
+          <button class="primary-button" type="button">Choose files</button>
+        </div>
+      </section>
+
+      <section class="queue-panel" aria-labelledby="queueTitle">
+        <div class="queue-head">
+          <div>
+            <p class="eyebrow">Batch queue</p>
+            <h2 id="queueTitle">Ready for files</h2>
+          </div>
+          <button id="convertBtn" class="primary-button" type="button" disabled>Convert to PDF</button>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 3h7l5 5v13H7z" />
+            <path d="M14 3v5h5M10 13h6M10 17h4" />
+          </svg>
+          <p>Add one or more files to start a conversion queue.</p>
+        </div>
+
+        <ol id="fileList" class="file-list" aria-live="polite"></ol>
+
+        <div id="statusBar" class="status-bar" role="status" aria-live="polite">
+          No files selected.
+        </div>
+      </section>
+    </main>
+
+    <template id="fileItemTemplate">
+      <li class="file-item">
+        <div class="file-icon" aria-hidden="true"></div>
+        <div class="file-copy">
+          <strong></strong>
+          <span></span>
+        </div>
+        <button class="icon-button" type="button" aria-label="Remove file">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
